@@ -1,7 +1,6 @@
 [Unit]
 Description=Cumulonimbus Thumbnailer Instance #%i
 Requires=network-online.target
-Requires=nginx.service
 After=network-online.target
 
 [Service]
