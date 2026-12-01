@@ -14,7 +14,7 @@
       "outFiles": ["${workspaceFolder}/dist/**/*.js"],
       "sourceMaps": true,
       "env": {
-        "DEBUG": "yes"
+        "ENV": "development"
       }
     }
   ]
