@@ -54,6 +54,10 @@ const workerTypes: Record<
     type: WorkerType.BROWSER,
     path: './dist/workers/htmlRenderer.js',
   },
+  [THUMBNAIL_TYPE.SVG]: {
+    type: WorkerType.BROWSER,
+    path: './dist/workers/svgRenderer.js',
+  },
   [THUMBNAIL_TYPE.NOT_SUPPORTED]: null,
 };
 

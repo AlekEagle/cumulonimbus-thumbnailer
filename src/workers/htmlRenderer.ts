@@ -23,7 +23,7 @@ if (worker.isMainThread)
       }),
       page = await browser.newPage();
     await page.setRequestInterception(true);
-    page.on('request', BrowserRequestInterceptor(inputPath));
+    page.on('request', BrowserRequestInterceptor);
     page.setViewport({ width: 256, height: 256 });
     restartTimeout(browser);
     await page.goto(`file://${inputPath}`, {

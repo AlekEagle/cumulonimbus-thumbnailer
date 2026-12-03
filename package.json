@@ -1,6 +1,6 @@
 {
   "name": "cumulonimbus-thumbnailer",
-  "version": "2.5.0",
+  "version": "2.6.0",
   "description": "The thumbnail generation server for Cumulonimbus.",
   "type": "module",
   "main": "dist/index.js",

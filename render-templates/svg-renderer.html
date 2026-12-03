@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script>
+      function queryStringToObject() {
+        var queryString = window.location.search;
+        var queryStringObject = {};
+        if (queryString) {
+          queryString = queryString.substring(1);
+          var queryStringArray = queryString.split('&');
+          for (var i = 0; i < queryStringArray.length; i++) {
+            var keyValuePair = queryStringArray[i].split('=');
+            queryStringObject[keyValuePair[0]] = keyValuePair[1];
+          }
+        }
+        return queryStringObject;
+      }
+      window.onload = function () {
+        const queryStringObject = queryStringToObject();
+        const svg = decodeURIComponent(queryStringObject.svg);
+        const img = document.createElement('img');
+        img.src = `file://${svg}`;
+        document.getElementById('le-box').appendChild(img);
+      };
+    </script>
+    <style>
+      body {
+        padding: 0;
+        margin: 0;
+      }
+      div {
+        width: 256px;
+        height: 256px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        align-content: center;
+        overflow: hidden;
+        font-size: 8px;
+      }
+      img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="le-box"></div>
+  </body>
+</html>

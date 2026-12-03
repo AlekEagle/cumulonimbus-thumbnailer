@@ -39,7 +39,7 @@
       }
 
       const queryStringObject = queryStringToObject();
-      const font = queryStringObject.font;
+      const font = decodeURIComponent(queryStringObject.font);
       const style = document.createElement('style');
       style.innerHTML = `@font-face {
           font-family: 'rendered-font';

@@ -8,6 +8,7 @@ export enum THUMBNAIL_TYPE {
   FONT = 'FONT', // Content that represents a font, should be handled by the font rendering pipeline
   HTML = 'HTML', // Content that represents an HTML document, should be handled by the HTML rendering pipeline
   PDF = 'PDF', // Content that represents a PDF document, should be handled by the PDF rendering pipeline
+  SVG = 'SVG', // Content that represents an SVG document, should be handled by the SVG rendering pipeline
   NOT_SUPPORTED = 'NOT_SUPPORTED', // Everything else that is not supported for thumbnail generation
 }
 
@@ -56,19 +57,32 @@ function looksLikeHtml(buffer: Buffer): boolean {
     .subarray(0, 512)
     .toString('utf8')
     .replace(/^\uFEFF/, '');
-  const first = head.search(/\S/);
-  const trimmed = (first === -1 ? head : head.slice(first)).toLowerCase();
-  return trimmed.startsWith('<!doctype html') || trimmed.startsWith('<html');
+  const first = head.search(/(^<\!doctype html|<html)/im);
+  return first !== -1;
+}
+
+function looksLikeSvg(buffer: Buffer): boolean {
+  const head = buffer
+    .subarray(0, 512)
+    .toString('utf8')
+    .replace(/^\uFEFF/, '');
+  // SVG files might start with an XML declaration, we'll hunt for '<svg' specifically.
+  const first = head.search(/^<svg/im);
+  return first !== -1;
 }
 
 export default async function probeFile(file: string): Promise<THUMBNAIL_TYPE> {
+  const buffer = await readFile(file);
+  // FFMPEG identifies an SVG as a video stream, but can't actually generate a thumbnail for it, so we need to check for SVG first
+  if (looksLikeSvg(buffer)) {
+    return THUMBNAIL_TYPE.SVG;
+  }
   if (await hasVideo(file)) {
     return THUMBNAIL_TYPE.VIDEO;
   }
   if (await hasAudio(file)) {
     return THUMBNAIL_TYPE.AUDIO;
   }
-  const buffer = await readFile(file);
   if (looksLikeHtml(buffer)) {
     return THUMBNAIL_TYPE.HTML;
   }
